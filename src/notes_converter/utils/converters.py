@@ -10,6 +10,8 @@ MAPPING = {
     ' "': " “",  # Beginning quotation (e.g.,
     '" ': "” ",  # Ending quotation
     '."': ".”",  # Ending quotation
+    '?"': "?”",  # Ending quotation
+    '!"': "!”",  # Ending quotation
     '"\n': "”\n",  # Ending quotation
     '"': "“",  # Default Quote (e.g.,
     '\n"': "\n“",  # Needed for raw strings (e.g., \n"Good morning...").
@@ -27,7 +29,7 @@ def replace_quotes(text: str) -> str:
     """Replaces plain quotation marks and apostrophies with fancy ones."""
     pattern = re.compile(
         r"""
-        (\s\"|\"\s|\.\"|\"|\s\'|\n\'|\')
+        (\s\"|\"\s|\.\"|\"|\s\'|\n\'|\'|\?\"|!\")
     """,
         re.VERBOSE,
     )
